@@ -1,0 +1,2015 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <!-- Meta tags for SEO -->
+    <meta name="description" content="FeedbackFlow - Advanced Customer Feedback Management, Registry, and Real-Time Analytics System. Host securely, ingest instantly, and analyze dynamically.">
+    <!-- Google Fonts: Outfit & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    
+    <style>
+        /* Design System: Emerald & Obsidian (Premium Dark Mode) */
+        :root {
+            --bg-gradient: linear-gradient(135deg, #090d16 0%, #0b1528 50%, #043e2e 100%);
+            --card-bg: rgba(11, 21, 40, 0.45);
+            --card-border: rgba(16, 185, 129, 0.15);
+            --accent-primary: #10b981;
+            --accent-glow: rgba(16, 185, 129, 0.3);
+            --accent-gradient: linear-gradient(135deg, #34d399 0%, #059669 100%);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --font-display: 'Outfit', sans-serif;
+            --font-sans: 'Plus Jakarta Sans', sans-serif;
+            --input-bg: rgba(6, 10, 19, 0.7);
+            --error-color: #f87171;
+            --error-bg: rgba(248, 113, 113, 0.1);
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background: var(--bg-gradient);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Glassmorphic Navigation */
+        .navbar-custom {
+            background: rgba(9, 13, 22, 0.7);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--card-border);
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand-custom {
+            font-family: var(--font-display);
+            font-weight: 800;
+            color: #fff;
+            letter-spacing: -0.03em;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            text-decoration: none;
+        }
+        
+        .navbar-brand-custom i {
+            color: var(--accent-primary);
+            animation: rotateLogo 8s linear infinite;
+        }
+
+        .nav-link-custom {
+            color: var(--text-secondary) !important;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+            margin: 0 0.5rem;
+            position: relative;
+            text-decoration: none;
+        }
+
+        .nav-link-custom:hover, .nav-link-custom.active {
+            color: #fff !important;
+        }
+
+        .nav-link-custom::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link-custom:hover::after, .nav-link-custom.active::after {
+            width: 100%;
+        }
+
+        /* Call To Action Buttons */
+        .btn-glow {
+            background: var(--accent-gradient);
+            color: #fff;
+            border: none;
+            font-weight: 700;
+            font-family: var(--font-display);
+            padding: 0.75rem 1.6rem;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px -8px var(--accent-glow);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            z-index: 1;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn-glow:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px -6px var(--accent-glow);
+            background: linear-gradient(135deg, #52e5a7 0%, #048259 100%);
+            color: #fff;
+        }
+
+        .btn-glow-outline {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            color: #34d399;
+            font-weight: 600;
+            font-family: var(--font-display);
+            padding: 0.75rem 1.6rem;
+            border-radius: 12px;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn-glow-outline:hover {
+            background: rgba(16, 185, 129, 0.1);
+            border-color: var(--accent-primary);
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        /* Views (Pages) Layout */
+        .app-view {
+            display: none; /* Controlled by router */
+        }
+
+        /* Hero / Landing View */
+        .hero-section {
+            padding: 10rem 0 7rem 0;
+            position: relative;
+        }
+
+        .hero-blob-1 {
+            position: absolute;
+            top: 20%;
+            left: -10%;
+            width: 400px;
+            height: 400px;
+            background: rgba(16, 185, 129, 0.08);
+            filter: blur(80px);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .hero-blob-2 {
+            position: absolute;
+            top: 40%;
+            right: -10%;
+            width: 450px;
+            height: 450px;
+            background: rgba(52, 211, 153, 0.06);
+            filter: blur(100px);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .logo-badge-hero {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            color: #34d399;
+            padding: 0.4rem 1.1rem;
+            border-radius: 100px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            animation: pulseGlow 3s infinite;
+        }
+
+        .hero-title {
+            font-family: var(--font-display);
+            font-size: 4rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.15;
+            background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 50%, #94a3b8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-desc {
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 2.5rem;
+        }
+
+        .glass-mockup {
+            background: rgba(11, 21, 40, 0.5);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            padding: 2rem;
+            box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.8);
+            position: relative;
+            animation: floating 6s ease-in-out infinite;
+            z-index: 1;
+        }
+
+        .mockup-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(16, 185, 129, 0.15);
+            padding-bottom: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .dot-group {
+            display: flex;
+            gap: 0.4rem;
+        }
+
+        .mockup-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .mockup-pill {
+            background: rgba(16, 185, 129, 0.15);
+            color: #34d399;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 0.2rem 0.6rem;
+            border-radius: 100px;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+
+        /* Features Section */
+        .features-section {
+            padding: 6rem 0;
+            position: relative;
+            border-top: 1px solid rgba(16, 185, 129, 0.08);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-subtitle {
+            color: var(--accent-primary);
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.6rem;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            background: linear-gradient(to right, #ffffff, #e2e8f0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .glass-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 2.5rem 2rem;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+            height: 100%;
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--accent-gradient);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(16, 185, 129, 0.3);
+            box-shadow: 0 15px 30px -10px rgba(16, 185, 129, 0.2);
+        }
+
+        .glass-card:hover::before {
+            opacity: 1;
+        }
+
+        .card-icon-box {
+            width: 50px;
+            height: 50px;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            color: #34d399;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover .card-icon-box {
+            background: var(--accent-primary);
+            color: #fff;
+            box-shadow: 0 0 12px var(--accent-primary);
+        }
+
+        .card-title {
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+            color: #fff;
+        }
+
+        .card-desc {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Stats Showcase */
+        .stats-section {
+            padding: 5rem 0;
+            background: rgba(6, 10, 19, 0.5);
+            border-top: 1px solid rgba(16, 185, 129, 0.05);
+            border-bottom: 1px solid rgba(16, 185, 129, 0.05);
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-num {
+            font-family: var(--font-display);
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: #34d399;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.03em;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* Testimonial Slider Section */
+        .testimonial-section {
+            padding: 6rem 0;
+            position: relative;
+        }
+
+        .testimonial-box {
+            background: rgba(11, 21, 40, 0.3);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 3rem;
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .quote-icon {
+            font-size: 3rem;
+            color: rgba(16, 185, 129, 0.2);
+            position: absolute;
+            top: 20px;
+            left: 30px;
+        }
+
+        .testimonial-text {
+            font-size: 1.15rem;
+            font-style: italic;
+            line-height: 1.7;
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .client-profile {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .client-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 2px solid var(--accent-primary);
+            background: #1e293b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-family: var(--font-display);
+            color: #34d399;
+        }
+
+        .client-name {
+            font-weight: 700;
+            color: #fff;
+            margin: 0;
+        }
+
+        .client-role {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin: 0;
+        }
+
+        /* Form Console View */
+        .console-view {
+            padding: 7rem 0 4rem 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card-container {
+            background: rgba(11, 21, 40, 0.55);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            width: 100%;
+            max-width: 540px;
+            padding: 3rem 2.5rem;
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.6);
+            position: relative;
+            overflow: hidden;
+            animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .form-group label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-primary);
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            letter-spacing: 0.01em;
+        }
+
+        .form-group label i {
+            color: #34d399;
+            font-size: 0.9rem;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="email"],
+        .form-group input[type="password"],
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            background: var(--input-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            color: var(--text-primary);
+            padding: 0.9rem 1.2rem;
+            font-size: 0.95rem;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            outline: none;
+            appearance: none;
+            -webkit-appearance: none;
+        }
+
+        .select-wrapper::after {
+            content: '\f107';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            right: 1.2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+            pointer-events: none;
+            font-size: 1rem;
+        }
+
+        .form-group select option {
+            background: #0b1528;
+            color: var(--text-primary);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        /* Input States */
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #34d399;
+            background: rgba(15, 23, 42, 0.8);
+            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.15);
+        }
+
+        /* Validation Error Styling */
+        .form-group.has-error input,
+        .form-group.has-error select,
+        .form-group.has-error textarea {
+            border-color: var(--error-color) !important;
+            box-shadow: 0 0 0 4px rgba(248, 113, 113, 0.15) !important;
+        }
+
+        .error-message {
+            color: var(--error-color);
+            font-size: 0.78rem;
+            font-weight: 500;
+            margin-top: 0.4rem;
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+            opacity: 0;
+            transform: translateY(-5px);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            position: absolute;
+        }
+
+        .form-group.has-error .error-message {
+            opacity: 1;
+            transform: translateY(0);
+            position: static;
+        }
+
+        .server-errors-spa {
+            background: var(--error-bg);
+            border: 1px solid rgba(248, 113, 113, 0.2);
+            border-left: 4px solid var(--error-color);
+            border-radius: 12px;
+            padding: 1rem 1.25rem;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+            color: #fca5a5;
+            display: none;
+        }
+
+        /* Results / History Table View */
+        .result-view {
+            padding: 7rem 0 4rem 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .result-container {
+            background: rgba(11, 21, 40, 0.55);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            width: 100%;
+            max-width: 900px;
+            padding: 3.5rem 3rem;
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.6);
+            position: relative;
+            overflow: hidden;
+            animation: scaleIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .badge-dept {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            color: #34d399;
+            padding: 0.25rem 0.6rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .btn-back-spa {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-primary);
+            padding: 0.9rem 2rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border-radius: 12px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            width: 100%;
+        }
+
+        .btn-back-spa:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .btn-home {
+            display: block;
+            text-align: center;
+            color: var(--text-secondary);
+            text-decoration: none;
+            margin-top: 1.5rem;
+            font-size: 0.9rem;
+            transition: color 0.2s ease;
+        }
+
+        .btn-home:hover {
+            color: #34d399;
+        }
+
+        /* Footer */
+        footer {
+            background: #060910;
+            padding: 4rem 0 2rem 0;
+            border-top: 1px solid rgba(16, 185, 129, 0.08);
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .footer-title {
+            font-family: var(--font-display);
+            color: #fff;
+            font-weight: 700;
+            margin-bottom: 1.25rem;
+        }
+
+        .footer-links {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .footer-links a:hover {
+            color: #34d399;
+        }
+
+        .social-icon {
+            width: 38px;
+            height: 38px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            margin-right: 0.5rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-icon:hover {
+            background: var(--accent-primary);
+            color: #fff;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px -3px var(--accent-glow);
+        }
+
+        /* Animations */
+        @keyframes rotateLogo {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        @keyframes pulseGlow {
+            0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.3); }
+            70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+
+        @keyframes progressFlow {
+            0% { width: 0%; }
+            100% { width: 75%; }
+        }
+
+        .progress-bar-fill {
+            background: var(--accent-gradient);
+            height: 8px;
+            border-radius: 10px;
+            width: 75%;
+            animation: progressFlow 2.5s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes scaleIn {
+            from { opacity: 0; transform: scale(0.96); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-6px); }
+            40%, 80% { transform: translateX(6px); }
+        }
+
+        .shake-element {
+            animation: shake 0.4s ease-in-out;
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 991.98px) {
+            .navbar-collapse {
+                background: rgba(9, 13, 22, 0.95);
+                border: 1px solid var(--card-border);
+                border-radius: 12px;
+                padding: 1.5rem;
+                margin-top: 1rem;
+            }
+            .hero-section {
+                padding: 8rem 0 5rem 0;
+                text-align: center;
+            }
+            .hero-title {
+                font-size: 2.75rem;
+            }
+            .glass-mockup {
+                margin-top: 4rem;
+            }
+            .testimonial-box {
+                padding: 2rem 1.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .result-container {
+                padding: 2rem 1.5rem;
+            }
+        }
+
+        /* Table Action Buttons */
+        .btn-action {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(255, 255, 255, 0.03);
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-right: 0.35rem;
+            text-decoration: none;
+        }
+
+        .btn-action:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-action-view:hover {
+            background: rgba(52, 211, 153, 0.15);
+            border-color: rgba(52, 211, 153, 0.4);
+            color: #34d399;
+            box-shadow: 0 0 10px rgba(52, 211, 153, 0.2);
+        }
+
+        .btn-action-edit:hover {
+            background: rgba(59, 130, 246, 0.15);
+            border-color: rgba(59, 130, 246, 0.4);
+            color: #60a5fa;
+            box-shadow: 0 0 10px rgba(59, 130, 246, 0.2);
+        }
+
+        .btn-action-delete:hover {
+            background: rgba(239, 68, 68, 0.15);
+            border-color: rgba(239, 68, 68, 0.4);
+            color: #f87171;
+            box-shadow: 0 0 10px rgba(239, 68, 68, 0.2);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Common SPA Sticky Header & Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom sticky-top" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand navbar-brand-custom" href="#home" id="brandLink">
+                <i class="fa-solid fa-circle-notch"></i> FeedbackFlow
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation" id="btnToggleNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarContent">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom" href="#home" id="navHome">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom" href="#features" id="navFeatures">Features</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom" href="#testimonials" id="navTestimonials">Testimonials</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom" href="#console" id="navContact">Registry Demo</a>
+                    </li>
+                </ul>
+                <div class="d-flex align-items-center">
+                    <a href="#console" class="btn btn-glow" id="navBtnCTA">Get Started</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- VIEW 1: LANDING PAGE -->
+    <div id="view-landing" class="app-view">
+        <!-- Hero Banner Section -->
+        <header class="hero-section">
+            <div class="hero-blob-1"></div>
+            <div class="hero-blob-2"></div>
+            <div class="container">
+                <div class="row align-items-center">
+                    <!-- Left Banner Intro -->
+                    <div class="col-lg-6">
+                        <div class="logo-badge-hero">
+                            <i class="fa-solid fa-bolt"></i> SPA ROUTING ENABLED
+                        </div>
+                        <h1 class="hero-title">Intelligent Ingestion.<br>Robust Storage.</h1>
+                        <p class="hero-desc">FeedbackFlow simplifies customer registry pipelines. Securely register client profiles, validate inputs instantly, and monitor registry health inside a beautifully unified workspace.</p>
+                        <div class="d-flex flex-wrap gap-3 justify-content-center justify-content-lg-start">
+                            <a href="#console" class="btn btn-glow" id="btnHeroPrimary">Try Registry Console</a>
+                            <a href="#features" class="btn btn-glow-outline" id="btnHeroSecondary">Explore Features <i class="fa-solid fa-arrow-down-long ms-2"></i></a>
+                        </div>
+                    </div>
+                    <!-- Right Glass Dashboard Mockup -->
+                    <div class="col-lg-6 text-center">
+                        <div class="glass-mockup">
+                            <div class="mockup-header">
+                                <div class="dot-group">
+                                    <span class="mockup-dot" style="background: #f87171;"></span>
+                                    <span class="mockup-dot" style="background: #fbbf24;"></span>
+                                    <span class="mockup-dot" style="background: #34d399;"></span>
+                                </div>
+                                <span class="mockup-pill"><i class="fa-solid fa-wifi me-1"></i> live analytics</span>
+                            </div>
+                            <div class="text-start">
+                                <h4 style="font-family: var(--font-display); font-weight: 700; color: #fff;" class="mb-4">Ingested Submissions</h4>
+                                
+                                <div class="mb-4">
+                                    <div class="d-flex justify-content-between mb-1">
+                                        <span style="font-size: 0.8rem; font-weight: 600; color: var(--text-secondary);">Registry Success Rate</span>
+                                        <span style="font-size: 0.8rem; font-weight: 700; color: #34d399;">99.9%</span>
+                                    </div>
+                                    <div class="progress" style="height: 8px; background: rgba(255, 255, 255, 0.05); border-radius: 10px;">
+                                        <div class="progress-bar-fill"></div>
+                                    </div>
+                                </div>
+                                
+                                <div class="row g-3">
+                                    <div class="col-6">
+                                        <div style="background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(16, 185, 129, 0.1); padding: 1rem; border-radius: 12px;">
+                                            <p style="font-size: 0.72rem; text-transform: uppercase; font-weight: 700; color: var(--text-secondary); margin-bottom: 0.25rem;">Active Users</p>
+                                            <h3 style="font-family: var(--font-display); font-weight: 800; color: #fff; margin: 0;">4,810</h3>
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div style="background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(16, 185, 129, 0.1); padding: 1rem; border-radius: 12px;">
+                                            <p style="font-size: 0.72rem; text-transform: uppercase; font-weight: 700; color: var(--text-secondary); margin-bottom: 0.25rem;">Latency</p>
+                                            <h3 style="font-family: var(--font-display); font-weight: 800; color: #34d399; margin: 0;">12 ms</h3>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Features Section -->
+        <main class="features-section" id="features">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-subtitle">Core Capabilities</span>
+                    <h2 class="section-title">Designed for Visual Excellence</h2>
+                </div>
+                
+                <div class="row g-4">
+                    <!-- Card 1 -->
+                    <div class="col-lg-4 col-md-6 col-sm-12">
+                        <section class="glass-card" id="card1">
+                            <div class="card-icon-box">
+                                <i class="fa-solid fa-shield-halved"></i>
+                            </div>
+                            <h3 class="card-title">Secured Validation</h3>
+                            <p class="card-desc">Dual-layer client and server-side logic safeguards registry structures against script injection and format leaks.</p>
+                        </section>
+                    </div>
+                    <!-- Card 2 -->
+                    <div class="col-lg-4 col-md-6 col-sm-12">
+                        <section class="glass-card" id="card2">
+                            <div class="card-icon-box">
+                                <i class="fa-solid fa-table-list"></i>
+                            </div>
+                            <h3 class="card-title">Tabular Memory Storage</h3>
+                            <p class="card-desc">Keep track of incoming records with interactive tables and formatted dashboards, saving state persistently inside session-linked lists.</p>
+                        </section>
+                    </div>
+                    <!-- Card 3 -->
+                    <div class="col-lg-4 col-md-12 col-sm-12">
+                        <section class="glass-card" id="card3">
+                            <div class="card-icon-box">
+                                <i class="fa-solid fa-laptop-code"></i>
+                            </div>
+                            <h3 class="card-title">Responsive Breakpoints</h3>
+                            <p class="card-desc">Built with unified grid columns, ensuring seamless layouts across smartphones, wide tablets, and ultra-high DPI screens.</p>
+                        </section>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Stats Section -->
+        <section class="stats-section">
+            <div class="container">
+                <div class="row g-4 justify-content-center">
+                    <div class="col-md-4 col-sm-6">
+                        <div class="stat-item">
+                            <div class="stat-num" id="statUptime">99.99%</div>
+                            <div class="stat-label">System Uptime</div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-sm-6">
+                        <div class="stat-item">
+                            <div class="stat-num" id="statInquiries">500k+</div>
+                            <div class="stat-label">Inquiries Handled</div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-sm-12">
+                        <div class="stat-item">
+                            <div class="stat-num" id="statClients">1,200+</div>
+                            <div class="stat-label">Global Clients</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Slider Section -->
+        <section class="testimonial-section" id="testimonials">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-subtitle">Wall of Love</span>
+                    <h2 class="section-title">Loved by Professional Creators</h2>
+                </div>
+                
+                <div class="testimonial-box" id="testBox">
+                    <i class="fa-solid fa-quote-left quote-icon"></i>
+                    <div class="testimonial-text text-center">
+                        "Transitioning our registry pipeline to FeedbackFlow cut down ingestion bugs by 85%. The client validations prevent users from submitting incorrect entries, and the database view works flawlessly."
+                    </div>
+                    <div class="client-profile">
+                        <div class="client-avatar">SM</div>
+                        <div>
+                            <h5 class="client-name">Sarah Jenkins</h5>
+                            <p class="client-role">Lead DevOps Engineer @ CyberCore</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action Section -->
+        <section class="py-5" style="background: rgba(16, 185, 129, 0.02); border-top: 1px solid rgba(16, 185, 129, 0.05);">
+            <div class="container text-center py-4">
+                <h2 style="font-family: var(--font-display); font-weight: 800; font-size: 2.25rem;" class="mb-3">Ready to Deploy Customer Feedback Flow?</h2>
+                <p style="color: var(--text-secondary); max-width: 600px; margin: 0 auto 2rem auto;" class="lead">Sign up today and experience secure validation and responsive storage setups.</p>
+                <a href="#console" class="btn btn-glow px-5 py-3" id="btnCTAFinal">Try Registry Console Now <i class="fa-solid fa-arrow-right ms-2"></i></a>
+            </div>
+        </section>
+    </div>
+
+
+    <!-- VIEW 2: REGISTRY CONSOLE FORM -->
+    <div id="view-console" class="app-view console-view">
+        <div class="card-container">
+            <div class="card-content">
+                <header style="text-align: center; margin-bottom: 2rem;">
+                    <div class="logo-badge" style="background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.2); color: #34d399; padding: 0.5rem 1.2rem; border-radius: 100px; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; display: inline-flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem;">
+                        <i class="fa-solid fa-wind"></i> FeedbackFlow
+                    </div>
+                    <h1 id="console-title" style="font-family: 'Outfit', sans-serif; font-size: 2.25rem; font-weight: 800; letter-spacing: -0.02em; background: linear-gradient(to right, #ffffff, #cbd5e1); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 0.5rem;">Customer Portal</h1>
+                    <p id="console-subtitle" class="subtitle" style="color: #94a3b8; font-size: 0.95rem; line-height: 1.5;">Secure feedback submission and inquiry management system.</p>
+                </header>
+
+                <!-- Server-Side Validation Errors Box (Updated via API if needed) -->
+                <div class="server-errors-spa" id="server-errors-box">
+                    <p style="font-weight: 700; margin-bottom: 0.5rem;"><i class="fa-solid fa-triangle-exclamation"></i> Server Validation Failed:</p>
+                    <ul style="list-style: none; padding-left: 0;" id="server-errors-list">
+                        <!-- Filled dynamically -->
+                    </ul>
+                </div>
+
+                <form id="registryForm" onsubmit="submitFormAsync(event)" novalidate>
+                    <!-- Full Name -->
+                    <div class="form-group" id="group-name">
+                        <label for="name">
+                            <i class="fa-regular fa-user"></i> Full Name
+                        </label>
+                        <div class="input-wrapper">
+                            <input 
+                                type="text" 
+                                id="name" 
+                                name="name" 
+                                placeholder="e.g. Alex Mercer" 
+                                oninput="validateName(this)"
+                            >
+                        </div>
+                        <span class="error-message" id="error-name">
+                            <i class="fa-solid fa-circle-info"></i> Full Name must be at least 3 characters.
+                        </span>
+                    </div>
+
+                    <!-- Email Address -->
+                    <div class="form-group" id="group-email">
+                        <label for="email">
+                            <i class="fa-regular fa-envelope"></i> Email Address
+                        </label>
+                        <div class="input-wrapper">
+                            <input 
+                                type="email" 
+                                id="email" 
+                                name="email" 
+                                placeholder="e.g. alex@example.com" 
+                                oninput="validateEmail(this)"
+                            >
+                        </div>
+                        <span class="error-message" id="error-email">
+                            <i class="fa-solid fa-circle-info"></i> Please enter a valid email address.
+                        </span>
+                    </div>
+
+                    <!-- Phone Number -->
+                    <div class="form-group" id="group-phone">
+                        <label for="phone">
+                            <i class="fa-solid fa-phone"></i> Phone Number
+                        </label>
+                        <div class="input-wrapper">
+                            <input 
+                                type="text" 
+                                id="phone" 
+                                name="phone" 
+                                placeholder="e.g. 9876543210" 
+                                oninput="validatePhone(this)"
+                            >
+                        </div>
+                        <span class="error-message" id="error-phone">
+                            <i class="fa-solid fa-circle-info"></i> Phone must be a valid 10-digit number.
+                        </span>
+                    </div>
+
+                    <!-- Department Selection -->
+                    <div class="form-group" id="group-department">
+                        <label for="department">
+                            <i class="fa-regular fa-building"></i> Department
+                        </label>
+                        <div class="input-wrapper select-wrapper">
+                            <select id="department" name="department" onchange="validateDepartment(this)">
+                                <option value="" disabled selected>-- Select Department --</option>
+                                <option value="Development">Development</option>
+                                <option value="Design">Design</option>
+                                <option value="Marketing">Marketing</option>
+                                <option value="HR">Human Resources</option>
+                            </select>
+                        </div>
+                        <span class="error-message" id="error-department">
+                            <i class="fa-solid fa-circle-info"></i> Please select your department.
+                        </span>
+                    </div>
+
+                    <!-- Password Field (Complex with Strength Meter and Visibility Toggle) -->
+                    <div class="form-group" id="group-password">
+                        <label for="password">
+                            <i class="fa-solid fa-lock"></i> Password
+                        </label>
+                        <div class="input-wrapper">
+                            <input 
+                                type="password" 
+                                id="password" 
+                                name="password" 
+                                placeholder="Min. 8 chars, 1 upper, 1 num, 1 special" 
+                                oninput="handlePasswordInput(this)"
+                                style="padding-right: 2.8rem;"
+                            >
+                            <button type="button" onclick="togglePasswordVisibility()" style="position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); background: none; border: none; color: #94a3b8; cursor: pointer; font-size: 1rem; outline: none; padding: 0;" id="btnTogglePassword">
+                                <i class="fa-regular fa-eye" id="eyeIcon"></i>
+                            </button>
+                        </div>
+                        <!-- Password Strength Indicator -->
+                        <div style="margin-top: 0.5rem;">
+                            <div class="progress" style="height: 5px; background: rgba(255, 255, 255, 0.05); border-radius: 10px; margin-bottom: 0.35rem;">
+                                <div id="password-strength-bar" class="progress-bar" role="progressbar" style="width: 0%; transition: all 0.3s;" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                            <span id="password-strength-label" style="font-size: 0.75rem; font-weight: 600; color: var(--text-secondary);">Strength: Enter password</span>
+                        </div>
+                        <span class="error-message" id="error-password">
+                            <i class="fa-solid fa-circle-info"></i> Password must contain at least 8 characters, one uppercase, one number, and one special character.
+                        </span>
+                    </div>
+
+                    <!-- Message Field -->
+                    <div class="form-group" id="group-message">
+                        <label for="message">
+                            <i class="fa-regular fa-comment-dots"></i> Message / Feedback
+                        </label>
+                        <div class="input-wrapper">
+                            <textarea 
+                                id="message" 
+                                name="message" 
+                                placeholder="Type your feedback here..."
+                                oninput="validateMessage(this)"
+                            ></textarea>
+                        </div>
+                        <span class="error-message" id="error-message">
+                            <i class="fa-solid fa-circle-info"></i> Message content cannot be empty.
+                        </span>
+                    </div>
+
+                    <button type="submit" id="btnSubmit" style="width: 100%; background: linear-gradient(135deg, #34d399 0%, #059669 100%); color: white; border: none; padding: 1rem 2rem; font-size: 1rem; font-weight: 700; border-radius: 12px; cursor: pointer; transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1); box-shadow: 0 10px 20px -10px rgba(16, 185, 129, 0.35); display: flex; align-items: center; justify-content: center; gap: 0.75rem; margin-top: 2rem;">
+                        <span id="btnText">Register Inquiry</span>
+                        <i class="fa-solid fa-arrow-right-long" id="btnIcon"></i>
+                    </button>
+                    <button type="button" id="btnCancelEdit" class="btn-back-spa mt-2" style="display: none;" onclick="cancelEditMode()">
+                        <i class="fa-solid fa-xmark"></i> Cancel Editing
+                    </button>
+                </form>
+                
+                <a href="#home" class="btn-home"><i class="fa-solid fa-house me-1"></i> Back to Landing Page</a>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- VIEW 3: REGISTRY RESULTS DASHBOARD -->
+    <div id="view-result" class="app-view result-view">
+        <div class="result-container">
+            <div class="card-content">
+                <!-- Success Banner -->
+                <div class="success-header">
+                    <div class="logo-badge">
+                        <i class="fa-solid fa-wind"></i> FeedbackFlow
+                    </div>
+                    <div class="success-icon">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                    <h1>Registration Completed</h1>
+                </div>
+
+                <!-- Current Record Summary (Dynamically Updated) -->
+                <div class="current-box" style="background: rgba(6, 10, 19, 0.7); border: 1px solid rgba(16, 185, 129, 0.15); border-radius: 12px; padding: 1.5rem; margin-bottom: 3rem;">
+                    <div class="current-title" style="font-size: 0.85rem; font-weight: 700; color: #34d399; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; border-bottom: 1px solid rgba(16, 185, 129, 0.15); padding-bottom: 0.5rem;">
+                        <i class="fa-solid fa-square-poll-horizontal"></i> Newly Registered Inquiry
+                    </div>
+                    <div class="row g-3" style="display: flex; flex-wrap: wrap;">
+                        <div style="flex: 1 1 45%; display: flex; flex-direction: column; margin-bottom: 1rem;">
+                            <span style="font-size: 0.72rem; text-transform: uppercase; color: var(--text-secondary); font-weight: 700; margin-bottom: 0.25rem;">Full Name</span>
+                            <span style="font-size: 0.95rem; font-weight: 500;" id="result-name">--</span>
+                        </div>
+                        <div style="flex: 1 1 45%; display: flex; flex-direction: column; margin-bottom: 1rem;">
+                            <span style="font-size: 0.72rem; text-transform: uppercase; color: var(--text-secondary); font-weight: 700; margin-bottom: 0.25rem;">Email Address</span>
+                            <span style="font-size: 0.95rem; font-weight: 500;" id="result-email">--</span>
+                        </div>
+                        <div style="flex: 1 1 45%; display: flex; flex-direction: column; margin-bottom: 1rem;">
+                            <span style="font-size: 0.72rem; text-transform: uppercase; color: var(--text-secondary); font-weight: 700; margin-bottom: 0.25rem;">Phone Number</span>
+                            <span style="font-size: 0.95rem; font-weight: 500; color: #34d399;" id="result-phone">--</span>
+                        </div>
+                        <div style="flex: 1 1 45%; display: flex; flex-direction: column; margin-bottom: 1rem;">
+                            <span style="font-size: 0.72rem; text-transform: uppercase; color: var(--text-secondary); font-weight: 700; margin-bottom: 0.25rem;">Department</span>
+                            <span id="result-department">--</span>
+                        </div>
+                        <div style="flex: 1 1 100%; display: flex; flex-direction: column; margin-bottom: 1rem;">
+                            <span style="font-size: 0.72rem; text-transform: uppercase; color: var(--text-secondary); font-weight: 700; margin-bottom: 0.25rem;">Timestamp</span>
+                            <span style="font-size: 0.95rem; font-weight: 500; color: var(--text-secondary);" id="result-timestamp">--</span>
+                        </div>
+                        <div style="flex: 1 1 100%; background: rgba(255, 255, 255, 0.02); border-left: 2px solid #34d399; padding: 0.75rem; border-radius: 4px; font-style: italic;">
+                            <span style="font-size: 0.72rem; text-transform: uppercase; color: var(--text-secondary); font-weight: 700; display: block; margin-bottom: 0.25rem; font-style: normal;">Message Details</span>
+                            <span style="font-size: 0.95rem; font-weight: 500;" id="result-message">"--"</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stored Data History Table (Dynamically Generated) -->
+                <div class="history-section" style="margin-bottom: 3rem;">
+                    <div class="section-title" style="font-family: 'Outfit', sans-serif; font-size: 1.25rem; font-weight: 600; margin-bottom: 1.5rem; display: flex; align-items: center; justify-content: space-between; width: 100%;">
+                        <div style="display: flex; align-items: center; gap: 0.5rem;">
+                            <i class="fa-solid fa-database" style="color: #34d399;"></i> Stored In-Memory Submissions (<span id="submissions-count">0</span>)
+                        </div>
+                        <button onclick="refreshSubmissions(this)" class="btn-action-view" style="background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.2); color: #34d399; font-size: 0.8rem; border-radius: 8px; padding: 0.4rem 0.8rem; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 0.4rem;" id="btnRefresh">
+                            <i class="fa-solid fa-rotate-right" id="refreshIcon"></i> Sync API
+                        </button>
+                    </div>
+                    <div class="table-responsive" style="width: 100%; overflow-x: auto; border-radius: var(--radius-md); border: 1px solid var(--card-border); background: var(--input-bg); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);">
+                        <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem;">
+                            <thead>
+                                <tr>
+                                    <th style="width: 80px; background: rgba(16, 185, 129, 0.08); border-bottom: 1px solid rgba(16, 185, 129, 0.15); color: #34d399; font-weight: 700; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; padding: 1rem 1.25rem;">ID</th>
+                                    <th style="background: rgba(16, 185, 129, 0.08); border-bottom: 1px solid rgba(16, 185, 129, 0.15); color: #34d399; font-weight: 700; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; padding: 1rem 1.25rem;">Name</th>
+                                    <th style="background: rgba(16, 185, 129, 0.08); border-bottom: 1px solid rgba(16, 185, 129, 0.15); color: #34d399; font-weight: 700; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; padding: 1rem 1.25rem;">Email</th>
+                                    <th style="background: rgba(16, 185, 129, 0.08); border-bottom: 1px solid rgba(16, 185, 129, 0.15); color: #34d399; font-weight: 700; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; padding: 1rem 1.25rem;">Phone</th>
+                                    <th style="background: rgba(16, 185, 129, 0.08); border-bottom: 1px solid rgba(16, 185, 129, 0.15); color: #34d399; font-weight: 700; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; padding: 1rem 1.25rem;">Department</th>
+                                    <th style="background: rgba(16, 185, 129, 0.08); border-bottom: 1px solid rgba(16, 185, 129, 0.15); color: #34d399; font-weight: 700; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; padding: 1rem 1.25rem;">Inquiry Message</th>
+                                    <th style="width: 150px; background: rgba(16, 185, 129, 0.08); border-bottom: 1px solid rgba(16, 185, 129, 0.15); color: #34d399; font-weight: 700; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; padding: 1rem 1.25rem;">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="submissions-table-body">
+                                <!-- Generated Dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <a href="#console" class="btn-back-spa">
+                    <i class="fa-solid fa-arrow-left"></i> Register Another Inquiry
+                </a>
+                
+                <a href="#home" class="btn-home"><i class="fa-solid fa-house me-1"></i> Back to Landing Page</a>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Glassmorphic Details Modal -->
+    <div class="modal fade" id="detailsModal" tabindex="-1" aria-labelledby="detailsModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content" style="background: rgba(11, 21, 40, 0.85); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid var(--card-border); border-radius: 20px; color: var(--text-primary);">
+                <div class="modal-header" style="border-bottom: 1px solid rgba(16, 185, 129, 0.15); padding: 1.5rem 2rem;">
+                    <h5 class="modal-title" id="detailsModalLabel" style="font-family: var(--font-display); font-weight: 800; letter-spacing: -0.02em; display: flex; align-items: center; gap: 0.6rem;">
+                        <i class="fa-solid fa-square-poll-horizontal" style="color: #34d399;"></i> Inquiry Details
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body" style="padding: 2rem;">
+                    <div class="d-flex flex-column gap-3">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span style="font-size: 0.72rem; text-transform: uppercase; color: var(--text-secondary); font-weight: 700;">Submission ID</span>
+                            <span id="modal-id" style="font-family: var(--font-display); font-weight: 800; color: var(--text-secondary);">#000</span>
+                        </div>
+                        <hr style="border-top: 1px solid rgba(255,255,255,0.05); margin: 0.5rem 0;">
+                        <div>
+                            <span style="font-size: 0.72rem; text-transform: uppercase; color: var(--text-secondary); font-weight: 700; display: block; margin-bottom: 0.25rem;">Full Name</span>
+                            <span id="modal-name" style="font-size: 1.1rem; font-weight: 600; color: #fff;">--</span>
+                        </div>
+                        <div>
+                            <span style="font-size: 0.72rem; text-transform: uppercase; color: var(--text-secondary); font-weight: 700; display: block; margin-bottom: 0.25rem;">Email Address</span>
+                            <span id="modal-email" style="font-size: 0.95rem; font-weight: 500;">--</span>
+                        </div>
+                        <div>
+                            <span style="font-size: 0.72rem; text-transform: uppercase; color: var(--text-secondary); font-weight: 700; display: block; margin-bottom: 0.25rem;">Phone Number</span>
+                            <span id="modal-phone" style="font-size: 0.95rem; font-weight: 600; color: #34d399;">--</span>
+                        </div>
+                        <div>
+                            <span style="font-size: 0.72rem; text-transform: uppercase; color: var(--text-secondary); font-weight: 700; display: block; margin-bottom: 0.25rem;">Department</span>
+                            <span id="modal-department">--</span>
+                        </div>
+                        <div>
+                            <span style="font-size: 0.72rem; text-transform: uppercase; color: var(--text-secondary); font-weight: 700; display: block; margin-bottom: 0.25rem;">Submitted At</span>
+                            <span id="modal-timestamp" style="font-size: 0.9rem; color: var(--text-secondary);">--</span>
+                        </div>
+                        <div style="background: rgba(255, 255, 255, 0.02); border-left: 3px solid #34d399; padding: 1rem; border-radius: 6px; margin-top: 0.5rem;">
+                            <span style="font-size: 0.72rem; text-transform: uppercase; color: var(--text-secondary); font-weight: 700; display: block; margin-bottom: 0.5rem;">Message Detail</span>
+                            <p id="modal-message" style="font-size: 0.95rem; margin: 0; line-height: 1.6; font-style: italic;">--</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer" style="border-top: 1px solid rgba(16, 185, 129, 0.15); padding: 1rem 2rem;">
+                    <button type="button" class="btn btn-glow-outline w-100" data-bs-dismiss="modal">Close Detail Portal</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Common Footer -->
+    <footer>
+        <div class="container">
+            <div class="row g-4 mb-4">
+                <div class="col-lg-4 col-md-6 col-sm-12">
+                    <a class="navbar-brand navbar-brand-custom mb-3" href="#home" id="footerBrand">
+                        <i class="fa-solid fa-circle-notch"></i> FeedbackFlow
+                    </a>
+                    <p style="color: var(--text-secondary); max-width: 300px;" class="mt-2">Intelligent customer analytics and registration portal setups tailored for modern workflows.</p>
+                </div>
+                <div class="col-lg-2 col-md-3 col-6">
+                    <h5 class="footer-title">Platform</h5>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#testimonials">Testimonials</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-3 col-6">
+                    <h5 class="footer-title">Product</h5>
+                    <ul class="footer-links">
+                        <li><a href="#features">Console</a></li>
+                        <li><a href="#console">Registry</a></li>
+                        <li><a href="#home">Security</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-md-12 col-sm-12 text-lg-end">
+                    <h5 class="footer-title">Follow FeedbackFlow</h5>
+                    <div class="mt-2">
+                        <a href="https://twitter.com" class="social-icon" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                        <a href="https://github.com" class="social-icon" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                        <a href="https://linkedin.com" class="social-icon" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-top border-secondary pt-3 d-flex flex-wrap justify-content-between text-secondary" style="font-size: 0.8rem;">
+                <p class="m-0">&copy; 2026 FeedbackFlow Inc. All rights reserved.</p>
+                <div class="d-flex gap-3">
+                    <a href="#home" class="text-secondary text-decoration-none">Terms of Service</a>
+                    <a href="#home" class="text-secondary text-decoration-none">Privacy Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 Bundle JS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    
+    <!-- SPA Router, Complex Validations, and Dynamic DOM Manipulation Scripts -->
+    <script>
+        // Global Edit State
+        let editSubmissionId = null;
+
+        // ----------------- 1. SPA CLIENT-SIDE ROUTER -----------------
+        function spaRouter() {
+            const hash = window.location.hash || '#home';
+            
+            // Hide all views
+            document.querySelectorAll('.app-view').forEach(view => {
+                view.style.display = 'none';
+            });
+            
+            // Reset navbar active links
+            document.querySelectorAll('.nav-link-custom').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            // Route views and highlight navigation links accordingly
+            if (hash === '#home' || hash === '#features' || hash === '#testimonials') {
+                document.getElementById('view-landing').style.display = 'block';
+                document.getElementById('navHome').classList.add('active');
+                
+                // Scroll to anchor sections if needed
+                if (hash !== '#home') {
+                    const el = document.getElementById(hash.substring(1));
+                    if (el) el.scrollIntoView({ behavior: 'smooth' });
+                } else {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+            } else if (hash === '#console') {
+                document.getElementById('view-console').style.display = 'flex';
+                document.getElementById('navContact').classList.add('active');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else if (hash === '#result') {
+                document.getElementById('view-result').style.display = 'flex';
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        window.addEventListener('hashchange', spaRouter);
+        window.addEventListener('DOMContentLoaded', () => {
+            spaRouter();
+            // Fetch and display initial database listings dynamically from the API server
+            refreshSubmissions();
+        });
+
+
+        // ----------------- 2. COMPLEX FORM VALIDATION & FIELD CHECKERS -----------------
+        function validateName(el) {
+            const val = el.value.trim();
+            const groupName = document.getElementById('group-name');
+            if (val.length < 3) {
+                groupName.classList.add('has-error');
+                return false;
+            } else {
+                groupName.classList.remove('has-error');
+                return true;
+            }
+        }
+
+        function validateEmail(el) {
+            const val = el.value.trim();
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            const groupEmail = document.getElementById('group-email');
+            if (!emailRegex.test(val)) {
+                groupEmail.classList.add('has-error');
+                return false;
+            } else {
+                groupEmail.classList.remove('has-error');
+                return true;
+            }
+        }
+
+        function validatePhone(el) {
+            const val = el.value.trim();
+            const phoneRegex = /^\d{10}$/;
+            const groupPhone = document.getElementById('group-phone');
+            if (!phoneRegex.test(val)) {
+                groupPhone.classList.add('has-error');
+                return false;
+            } else {
+                groupPhone.classList.remove('has-error');
+                return true;
+            }
+        }
+
+        function validateDepartment(el) {
+            const val = el.value;
+            const groupDept = document.getElementById('group-department');
+            if (!val) {
+                groupDept.classList.add('has-error');
+                return false;
+            } else {
+                groupDept.classList.remove('has-error');
+                return true;
+            }
+        }
+
+        function validateMessage(el) {
+            const val = el.value.trim();
+            const groupMsg = document.getElementById('group-message');
+            if (val.length === 0) {
+                groupMsg.classList.add('has-error');
+                return false;
+            } else {
+                groupMsg.classList.remove('has-error');
+                return true;
+            }
+        }
+
+        // Complex Validation check for Password Strength
+        function validatePasswordComplexity(password) {
+            if (password.length < 8) return false;
+            const hasNumber = /\d/.test(password);
+            const hasUpper = /[A-Z]/.test(password);
+            const hasSpecial = /[!@#$%^&*(),.?":{}|<>]/.test(password);
+            return hasNumber && hasUpper && hasSpecial;
+        }
+
+        function validatePassword(el) {
+            const val = el.value;
+            const groupPass = document.getElementById('group-password');
+            if (!validatePasswordComplexity(val)) {
+                groupPass.classList.add('has-error');
+                return false;
+            } else {
+                groupPass.classList.remove('has-error');
+                return true;
+            }
+        }
+
+
+        // ----------------- 3. PASSWORD STRENGTH METER & TOGGLE VISIBILITY -----------------
+        function handlePasswordInput(el) {
+            const val = el.value;
+            
+            // Instantly clear error border when user begins correcting input
+            document.getElementById('group-password').classList.remove('has-error');
+            
+            // Password Strength Criteria scoring
+            let score = 0;
+            if (val.length >= 8) score += 25;
+            if (/[a-z]/.test(val)) score += 25;
+            if (/[A-Z]/.test(val)) score += 20;
+            if (/\d/.test(val)) score += 15;
+            if (/[!@#$%^&*(),.?":{}|<>]/.test(val)) score += 15;
+            
+            const strengthBar = document.getElementById('password-strength-bar');
+            const strengthLabel = document.getElementById('password-strength-label');
+            
+            strengthBar.style.width = `${score}%`;
+            
+            if (val.length === 0) {
+                strengthBar.style.width = '0%';
+                strengthBar.className = 'progress-bar';
+                strengthLabel.innerText = 'Strength: Enter password';
+                strengthLabel.style.color = '#94a3b8';
+            } else if (score < 50) {
+                strengthBar.className = 'progress-bar bg-danger';
+                strengthLabel.innerText = 'Strength: Weak (Needs uppercase, numbers, and symbols)';
+                strengthLabel.style.color = '#f87171';
+            } else if (score < 80) {
+                strengthBar.className = 'progress-bar bg-warning';
+                strengthLabel.innerText = 'Strength: Medium (Add symbols/uppercase)';
+                strengthLabel.style.color = '#fbbf24';
+            } else {
+                strengthBar.className = 'progress-bar bg-success';
+                strengthLabel.innerText = 'Strength: Strong and Secure!';
+                strengthLabel.style.color = '#34d399';
+            }
+        }
+
+        // Show/Hide password toggle function
+        function togglePasswordVisibility() {
+            const passwordInput = document.getElementById('password');
+            const eyeIcon = document.getElementById('eyeIcon');
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                eyeIcon.className = 'fa-regular fa-eye-slash';
+            } else {
+                passwordInput.type = 'password';
+                eyeIcon.className = 'fa-regular fa-eye';
+            }
+        }
+
+
+        // ----------------- 4. ASYNC FORM SUBMISSION & DYNAMIC DOM MANIPULATION -----------------
+        function renderSubmissionsHistory(list) {
+            const countEl = document.getElementById('submissions-count');
+            const tbody = document.getElementById('submissions-table-body');
+            
+            countEl.innerText = list.length;
+            
+            // Build table rows dynamically
+            if (list.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" class="text-center text-muted py-4">No submissions registered in history database.</td></tr>`;
+                return;
+            }
+            
+            let html = '';
+            list.forEach(item => {
+                html += `
+                    <tr id="row-${item.id}">
+                        <td style="font-weight: 700; color: var(--text-secondary); border-bottom: 1px solid rgba(255, 255, 255, 0.05); padding: 1rem 1.25rem;">#00${item.id}</td>
+                        <td style="font-weight: 600; border-bottom: 1px solid rgba(255, 255, 255, 0.05); padding: 1rem 1.25rem;">${escapeHtml(item.name)}</td>
+                        <td style="color: var(--text-secondary); border-bottom: 1px solid rgba(255, 255, 255, 0.05); padding: 1rem 1.25rem;">${escapeHtml(item.email)}</td>
+                        <td style="color: #34d399; font-weight: 500; border-bottom: 1px solid rgba(255, 255, 255, 0.05); padding: 1rem 1.25rem;">${escapeHtml(item.phone)}</td>
+                        <td style="border-bottom: 1px solid rgba(255, 255, 255, 0.05); padding: 1rem 1.25rem;"><span class="badge-dept">${escapeHtml(item.department)}</span></td>
+                        <td style="max-width: 200px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border-bottom: 1px solid rgba(255, 255, 255, 0.05); padding: 1rem 1.25rem;" title="${escapeHtml(item.message)}">
+                            ${escapeHtml(item.message)}
+                        </td>
+                        <td style="border-bottom: 1px solid rgba(255, 255, 255, 0.05); padding: 1rem 1.25rem; white-space: nowrap;">
+                            <button onclick="viewDetails(${item.id})" class="btn-action btn-action-view" title="View Details">
+                                <i class="fa-regular fa-eye"></i>
+                            </button>
+                            <button onclick="startEditMode(${item.id})" class="btn-action btn-action-edit" title="Edit Entry">
+                                <i class="fa-regular fa-pen-to-square"></i>
+                            </button>
+                            <button onclick="deleteSubmission(${item.id}, document.getElementById('row-${item.id}'))" class="btn-action btn-action-delete" title="Delete Entry">
+                                <i class="fa-regular fa-trash-can"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            });
+            tbody.innerHTML = html;
+        }
+
+        // Helper to safely escape HTML string values
+        function escapeHtml(str) {
+            if (!str) return '';
+            return str.replace(/&/g, "&amp;")
+                      .replace(/</g, "&lt;")
+                      .replace(/>/g, "&gt;")
+                      .replace(/"/g, "&quot;")
+                      .replace(/'/g, "&#039;");
+        }
+
+        async function submitFormAsync(event) {
+            event.preventDefault();
+            
+            // Hide previous server-side errors alert
+            const serverErrorsBox = document.getElementById('server-errors-box');
+            serverErrorsBox.style.display = 'none';
+            
+            // Select elements
+            const nameEl = document.getElementById('name');
+            const emailEl = document.getElementById('email');
+            const phoneEl = document.getElementById('phone');
+            const departmentEl = document.getElementById('department');
+            const passwordEl = document.getElementById('password');
+            const messageEl = document.getElementById('message');
+            
+            // Run client-side validation
+            let isValid = true;
+            
+            if (!validateName(nameEl)) {
+                document.getElementById('group-name').classList.add('shake-element');
+                isValid = false;
+            }
+            if (!validateEmail(emailEl)) {
+                document.getElementById('group-email').classList.add('shake-element');
+                isValid = false;
+            }
+            if (!validatePhone(phoneEl)) {
+                document.getElementById('group-phone').classList.add('shake-element');
+                isValid = false;
+            }
+            if (!validateDepartment(departmentEl)) {
+                document.getElementById('group-department').classList.add('shake-element');
+                isValid = false;
+            }
+            // Password validation is optional on update if left blank
+            if (editSubmissionId === null || passwordEl.value.length > 0) {
+                if (!validatePassword(passwordEl)) {
+                    document.getElementById('group-password').classList.add('shake-element');
+                    isValid = false;
+                }
+            }
+            if (!validateMessage(messageEl)) {
+                document.getElementById('group-message').classList.add('shake-element');
+                isValid = false;
+            }
+            
+            // Remove shaking animation trigger after completion
+            setTimeout(() => {
+                document.querySelectorAll('.form-group').forEach(group => {
+                    group.classList.remove('shake-element');
+                });
+            }, 400);
+            
+            if (!isValid) return;
+            
+            // Toggle spinner on submit button
+            const btnSubmit = document.getElementById('btnSubmit');
+            const btnText = document.getElementById('btnText');
+            const btnIcon = document.getElementById('btnIcon');
+            
+            btnSubmit.disabled = true;
+            btnText.innerText = editSubmissionId !== null ? 'Saving Changes...' : 'Registering Inquiry...';
+            btnIcon.className = 'fa-solid fa-spinner fa-spin';
+            
+            try {
+                // Determine API route and method based on edit state
+                const url = editSubmissionId !== null ? `/api/submissions/${editSubmissionId}` : '/api/submissions';
+                const method = editSubmissionId !== null ? 'PUT' : 'POST';
+                
+                // Submit Form Async via fetch
+                const response = await fetch(url, {
+                    method: method,
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        name: nameEl.value,
+                        email: emailEl.value,
+                        phone: phoneEl.value,
+                        department: departmentEl.value,
+                        password: passwordEl.value || undefined,
+                        message: messageEl.value
+                    })
+                });
+                
+                const result = await response.json();
+                
+                if (!response.ok || !result.success) {
+                    // Populate and display validation error prompts returned by API
+                    const serverErrorsList = document.getElementById('server-errors-list');
+                    serverErrorsList.innerHTML = '';
+                    result.errors.forEach(err => {
+                        serverErrorsList.innerHTML += `<li style="margin-bottom: 0.25rem; display: flex; align-items: center; gap: 0.5rem;"><i class="fa-solid fa-circle-xmark" style="font-size: 0.8rem; color: #f87171;"></i> ${err}</li>`;
+                    });
+                    serverErrorsBox.style.display = 'block';
+                    window.scrollTo({ top: serverErrorsBox.offsetTop - 100, behavior: 'smooth' });
+                } else {
+                    // Success: Dynamically update newly registered card in result view
+                    const submission = result.submission;
+                    document.getElementById('result-name').innerText = submission.name;
+                    document.getElementById('result-email').innerText = submission.email;
+                    document.getElementById('result-phone').innerText = submission.phone;
+                    document.getElementById('result-department').innerHTML = `<span class="badge-dept">${submission.department}</span>`;
+                    document.getElementById('result-timestamp').innerText = submission.submittedAt;
+                    document.getElementById('result-message').innerText = `"${submission.message}"`;
+                    
+                    // Success: Dynamically rebuild database history grid table
+                    renderSubmissionsHistory(result.submissions);
+                    
+                    // Clear inputs
+                    nameEl.value = '';
+                    emailEl.value = '';
+                    phoneEl.value = '';
+                    departmentEl.value = '';
+                    passwordEl.value = '';
+                    messageEl.value = '';
+                    
+                    // Reset password strength bar
+                    const strengthBar = document.getElementById('password-strength-bar');
+                    const strengthLabel = document.getElementById('password-strength-label');
+                    strengthBar.style.width = '0%';
+                    strengthBar.className = 'progress-bar';
+                    strengthLabel.innerText = 'Strength: Enter password';
+                    strengthLabel.style.color = '#94a3b8';
+                    
+                    // Clear Edit State titles if they were modified
+                    if (editSubmissionId !== null) {
+                        editSubmissionId = null;
+                        document.getElementById('console-title').innerText = 'Customer Portal';
+                        document.getElementById('console-subtitle').innerText = 'Secure feedback submission and inquiry management system.';
+                        document.getElementById('btnCancelEdit').style.display = 'none';
+                    }
+                    
+                    // Route smoothly to the results dashboard
+                    window.location.hash = '#result';
+                }
+            } catch (err) {
+                console.error('Submission failed:', err);
+                alert('Connection failure. Could not contact feedback registry API server.');
+            } finally {
+                // Restore button state
+                btnSubmit.disabled = false;
+                btnText.innerText = 'Register Inquiry';
+                btnIcon.className = 'fa-solid fa-arrow-right-long';
+            }
+        }
+
+
+        // ----------------- 5. GENERAL COMPONENT TRANSITIONS & ANIMATIONS -----------------
+        // Add real-time text input listeners to clear error border classes on typing
+        const inputs = ['name', 'email', 'phone', 'department', 'message'];
+        inputs.forEach(id => {
+            const inputEl = document.getElementById(id);
+            if (inputEl) {
+                inputEl.addEventListener('input', function() {
+                    document.getElementById(`group-${id}`).classList.remove('has-error');
+                });
+                if (id === 'department') {
+                    inputEl.addEventListener('change', function() {
+                        document.getElementById(`group-${id}`).classList.remove('has-error');
+                    });
+                }
+            }
+        });
+
+        // Testimonial Switcher Dynamic Loop
+        const testimonials = [
+            {
+                text: '"Transitioning our registry pipeline to FeedbackFlow cut down ingestion bugs by 85%. The client validations prevent users from submitting incorrect entries, and the database view works flawlessly."',
+                avatar: 'SM',
+                name: 'Sarah Jenkins',
+                role: 'Lead DevOps Engineer @ CyberCore'
+            },
+            {
+                text: '"The responsiveness of FeedbackFlow is incredible! It works perfectly on my tablet while checking telemetry logs on site. A great piece of UI design."',
+                avatar: 'MR',
+                name: 'Marcus Reyes',
+                role: 'VP of Product @ SyncLink'
+            },
+            {
+                text: '"We needed a secure form system that handles validation on both front and back ends. FeedbackFlow was the perfect reference architecture for us."',
+                avatar: 'LD',
+                name: 'Lina Dupont',
+                role: 'Security Specialist @ NetGuard'
+            }
+        ];
+
+        let testIdx = 0;
+        const testBox = document.getElementById('testBox');
+        
+        setInterval(() => {
+            if (!testBox) return;
+            testIdx = (testIdx + 1) % testimonials.length;
+            
+            testBox.style.opacity = 0;
+            testBox.style.transform = 'translateY(10px)';
+            testBox.style.transition = 'all 0.4s ease';
+            
+            setTimeout(() => {
+                const item = testimonials[testIdx];
+                testBox.querySelector('.testimonial-text').innerText = item.text;
+                testBox.querySelector('.client-avatar').innerText = item.avatar;
+                testBox.querySelector('.client-name').innerText = item.name;
+                testBox.querySelector('.client-role').innerText = item.role;
+                
+                testBox.style.opacity = 1;
+                testBox.style.transform = 'translateY(0)';
+            }, 400);
+        }, 5000);
+
+        // ----------------- 6. REST API CRUD ACTIONS & HELPER FUNCTIONS -----------------
+        async function viewDetails(id) {
+            try {
+                const response = await fetch(`/api/submissions/${id}`);
+                const result = await response.json();
+                
+                if (response.ok && result.success) {
+                    const sub = result.submission;
+                    document.getElementById('modal-id').innerText = `#00${sub.id}`;
+                    document.getElementById('modal-name').innerText = sub.name;
+                    document.getElementById('modal-email').innerText = sub.email;
+                    document.getElementById('modal-phone').innerText = sub.phone;
+                    document.getElementById('modal-department').innerHTML = `<span class="badge-dept">${sub.department}</span>`;
+                    document.getElementById('modal-timestamp').innerText = sub.submittedAt;
+                    document.getElementById('modal-message').innerText = `"${sub.message}"`;
+                    
+                    // Trigger Bootstrap modal
+                    const detailsModal = new bootstrap.Modal(document.getElementById('detailsModal'));
+                    detailsModal.show();
+                } else {
+                    alert('Failed to fetch details: ' + (result.errors ? result.errors.join(', ') : 'Unknown error'));
+                }
+            } catch (err) {
+                console.error('Error fetching details:', err);
+                alert('Network connection error.');
+            }
+        }
+
+        async function startEditMode(id) {
+            try {
+                const response = await fetch(`/api/submissions/${id}`);
+                const result = await response.json();
+                
+                if (response.ok && result.success) {
+                    const sub = result.submission;
+                    editSubmissionId = sub.id;
+                    
+                    // Populate form
+                    document.getElementById('name').value = sub.name;
+                    document.getElementById('email').value = sub.email;
+                    document.getElementById('phone').value = sub.phone;
+                    document.getElementById('department').value = sub.department;
+                    document.getElementById('message').value = sub.message;
+                    document.getElementById('password').value = ''; // Let password be blank
+                    
+                    // Clear validation error flags
+                    document.querySelectorAll('.form-group').forEach(group => {
+                        group.classList.remove('has-error');
+                    });
+                    
+                    // Change form title and UI
+                    document.getElementById('console-title').innerText = `Edit Inquiry #00${sub.id}`;
+                    document.getElementById('console-subtitle').innerText = 'Modify registry values and commit secure changes to API storage.';
+                    document.getElementById('btnText').innerText = 'Save Changes';
+                    document.getElementById('btnCancelEdit').style.display = 'block';
+                    
+                    // Redirect to console view (form)
+                    window.location.hash = '#console';
+                } else {
+                    alert('Failed to load submission for editing.');
+                }
+            } catch (err) {
+                console.error('Error loading edit data:', err);
+                alert('Network connection error.');
+            }
+        }
+
+        function cancelEditMode() {
+            editSubmissionId = null;
+            
+            // Clear form inputs
+            document.getElementById('name').value = '';
+            document.getElementById('email').value = '';
+            document.getElementById('phone').value = '';
+            document.getElementById('department').value = '';
+            document.getElementById('password').value = '';
+            document.getElementById('message').value = '';
+            
+            // Clear validation states
+            document.querySelectorAll('.form-group').forEach(group => {
+                group.classList.remove('has-error');
+            });
+            
+            // Restore text titles
+            document.getElementById('console-title').innerText = 'Customer Portal';
+            document.getElementById('console-subtitle').innerText = 'Secure feedback submission and inquiry management system.';
+            document.getElementById('btnText').innerText = 'Register Inquiry';
+            document.getElementById('btnCancelEdit').style.display = 'none';
+            
+            // Reset password strength bar
+            const strengthBar = document.getElementById('password-strength-bar');
+            const strengthLabel = document.getElementById('password-strength-label');
+            strengthBar.style.width = '0%';
+            strengthBar.className = 'progress-bar';
+            strengthLabel.innerText = 'Strength: Enter password';
+            strengthLabel.style.color = '#94a3b8';
+            
+            // Redirect back to dashboard
+            window.location.hash = '#result';
+        }
+
+        async function deleteSubmission(id, rowEl) {
+            if (!confirm('Are you sure you want to permanently delete this registry entry?')) return;
+            
+            try {
+                const response = await fetch(`/api/submissions/${id}`, {
+                    method: 'DELETE'
+                });
+                
+                const result = await response.json();
+                
+                if (response.ok && result.success) {
+                    // Smooth slide-out / fade-out animation
+                    if (rowEl) {
+                        rowEl.style.transition = 'all 0.5s ease';
+                        rowEl.style.opacity = '0';
+                        rowEl.style.transform = 'translateX(-20px)';
+                    }
+                    
+                    setTimeout(() => {
+                        renderSubmissionsHistory(result.submissions);
+                    }, 500);
+                } else {
+                    alert('Failed to delete submission: ' + (result.errors ? result.errors.join(', ') : 'Unknown error'));
+                }
+            } catch (err) {
+                console.error('Delete failed:', err);
+                alert('Network connection error. Could not delete submission.');
+            }
+        }
+
+        async function refreshSubmissions(btn) {
+            const icon = document.getElementById('refreshIcon');
+            if (icon) {
+                icon.classList.add('fa-spin');
+            }
+            if (btn) {
+                btn.disabled = true;
+            }
+            
+            try {
+                const response = await fetch('/api/submissions');
+                const result = await response.json();
+                
+                if (response.ok && result.success) {
+                    renderSubmissionsHistory(result.submissions);
+                } else {
+                    console.error('Failed to sync submissions from API.');
+                }
+            } catch (err) {
+                console.error('Connection failure during manual sync:', err);
+            } finally {
+                setTimeout(() => {
+                    if (icon) {
+                        icon.classList.remove('fa-spin');
+                    }
+                    if (btn) {
+                        btn.disabled = false;
+                    }
+                }, 600);
+            }
+        }
+    </script>
+</body>
+</html>
